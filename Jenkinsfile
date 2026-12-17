@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -10,10 +11,19 @@ pipeline {
             }
         }
 
+        stage('Create Virtual Environment') {
+            steps {
+                bat '''
+                "C:\\Users\\rajus\\.local\\bin\\python3.15.exe" -m venv .venv
+                '''
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
                 bat '''
-                "C:\\Users\\rajus\\.local\\bin\\python3.15.exe" -m pip install pytest
+                .venv\\Scripts\\python.exe -m pip install --upgrade pip
+                .venv\\Scripts\\python.exe -m pip install pytest
                 '''
             }
         }
@@ -21,7 +31,7 @@ pipeline {
         stage('Unit Testing') {
             steps {
                 bat '''
-                "C:\\Users\\rajus\\.local\\bin\\python3.15.exe" -m pytest -v
+                .venv\\Scripts\\python.exe -m pytest -v
                 '''
             }
         }
@@ -31,6 +41,7 @@ pipeline {
         success {
             echo 'All unit tests passed successfully!'
         }
+
         failure {
             echo 'Unit testing failed. Please fix the errors.'
         }
