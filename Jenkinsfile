@@ -1,5 +1,3 @@
-
-
 pipeline {
     agent any
 
@@ -7,25 +5,19 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/rajshekhar-54/Student-Result-CI-.git'
-            }
-        }
-
-        stage('Check Python') {
-            steps {
-                bat '"C:\\Users\\rajus\\.local\\bin\\python3.15.exe" --version'
+                    url: 'https://github.com/yourusername/Student-Result-CI.git'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat '"C:\\Users\\rajus\\.local\\bin\\python3.15.exe" -m pip install pytest'
+                bat 'python -m pip install pytest'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                bat '"C:\\Users\\rajus\\.local\\bin\\python3.15.exe" -m pytest -v'
+                bat 'python -m pytest -v'
             }
         }
     }
