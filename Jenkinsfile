@@ -11,13 +11,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install pytest'
+                bat 'C:\Users\rajus\AppData\Local\Microsoft\WindowsApps\python.exe -m pip install pytest'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                bat 'python -m pytest -v'
+                bat 'C:\Users\rajus\AppData\Local\Microsoft\WindowsApps\python.exe -m pytest -v'
             }
         }
     }
